@@ -18,4 +18,5 @@ runs:
         cd /
         rm -rf /tmp/modman
     - name: Add to PATH
+      shell: bash
       run: echo "$HOME/.cargo/bin" >> $GITHUB_PATH
