@@ -1,0 +1,21 @@
+name: 'Setup Modman'
+description: 'Installs the specified modman version'
+inputs:
+  version:
+    description: 'Modman release git tag'
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Rust
+      uses: actions-rust-lang/setup-rust-toolchain@v1    
+    - name: Install Modman
+      shell: bash
+      run: |
+        git clone --branch ${{ inputs.version }} --depth 1 https://codeberg.org/rubl/modman.git /tmp/modman
+        cd /tmp/modman
+        cargo install --path .
+        cd /
+        rm -rf /tmp/modman
+    - name: Add to PATH
+      run: echo "$HOME/.cargo/bin" >> $GITHUB_PATH
